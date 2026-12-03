@@ -155,7 +155,7 @@ My mouse is a [Steelseries Rival 3 Gen 2](https://steelseries.com/en-au/gaming-m
 <details>
   <summary>What terminal do you use?</summary>
 
-[Ghostty](https://ghostty.org/)
+[Rex](/rex) from [Superlogical](/superlogical)
 
 </details>
 
