@@ -129,8 +129,12 @@ title = "Links"
 
 ---
 
-- {% link_button(title="CodeCrafters (40% off)", url="/codecrafters") %}
+- {% link_button(title="CodeCrafters (40% off)", url="/codecrafters", icon="code") %}
   Use my partner link for a huge discount
+  {% end %}
+
+- {% link_button(title="Ra Optics (10% off)", url="/raoptics", icon="glasses") %}
+  The blue-light blocking glasses I wear on stream
   {% end %}
 
 - {% link_button(title="Nuphy Keyboard", url="/keyboard", icon="keyboard") %}
@@ -140,6 +144,7 @@ title = "Links"
 - {% link_button(title="My Merchandise", url="/merch", icon="shop") %}
   Good quality meme t-shirts
   {% end %}
+
 
 </links-page>
 

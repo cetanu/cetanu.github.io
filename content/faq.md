@@ -366,4 +366,6 @@ Yes, I play games, 100% on Linux.
 
 Ra Optics - Sol [Daylight](/raoptics-daylight) & [Sunset](/raoptics-sunset)
 
+{{ image(url="/img/raoptics-me.jpg", alt="Picture of me wearing Ra Optics Sunset X Sol", no_hover=true) }}
+
 </details>
