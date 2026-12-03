@@ -4,7 +4,7 @@ title = "Home"
 
 # Welcome to my site.
 
-{{ image(url="/img/retro-portrait.png", alt="me", no_hover=true, end=true) }}
+{{ image(url="/img/retro-portrait.jpg", alt="me", no_hover=true, end=true) }}
 
 You might know me from a [YouTube
 video](https://www.youtube.com/watch?v=55pTFVoclvE) about being laid off after
