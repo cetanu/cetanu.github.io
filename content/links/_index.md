@@ -133,8 +133,8 @@ title = "Links"
   Use my partner link for a huge discount
   {% end %}
 
-- {% link_button(title="Ra Optics (10% off)", url="/raoptics", icon="glasses") %}
-  The blue-light blocking glasses I wear on stream
+- {% link_button(title="Ra Optics", url="/raoptics", icon="glasses") %}
+  The glasses I wear. Code "SYRAKIS" for 10% off
   {% end %}
 
 - {% link_button(title="Nuphy Keyboard", url="/keyboard", icon="keyboard") %}
