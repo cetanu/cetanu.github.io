@@ -4,6 +4,8 @@ title = "Links"
 
 <links-page>
 
+## Watch & Follow
+
 - {% link_button(title="YouTube", url="/youtube", icon="youtube") %}
   Videos and stream VODs
   {% end %}
@@ -20,7 +22,7 @@ title = "Links"
   If you prefer watching my stream on Kick
   {% end %}
 
----
+## Community
 
 - {% link_button(title="Content Schedule", url="/schedule", icon="kanban") %}
   See what I’m working on and what’s coming up
@@ -30,7 +32,7 @@ title = "Links"
   Get notified when I go live, join the conversation
   {% end %}
 
----
+## Code & Work
 
 - {% link_button(title="GitHub", url="/github", icon="github") %}
   Browse my code and open-source projects
@@ -40,14 +42,14 @@ title = "Links"
   My work experience
   {% end %}
 
----
+## Affiliations & Partnerships
 
 - {% link_button(title="CodeCrafters (40% off)", url="/codecrafters", icon="code") %}
   Use my partner link for a huge discount
   {% end %}
 
-- {% link_button(title="Ra Optics", url="/raoptics", icon="glasses") %}
-  The glasses I wear. Code "SYRAKIS" for 10% off
+- {% link_button(title="Ra Optics (10% off)", url="/raoptics", icon="glasses") %}
+  The glasses I wear on stream. Use code "SYRAKIS" at checkout
   {% end %}
 
 - {% link_button(title="Nuphy Keyboard", url="/keyboard", icon="keyboard") %}
@@ -55,9 +57,8 @@ title = "Links"
   {% end %}
 
 - {% link_button(title="My Merchandise", url="/merch", icon="shop") %}
-  Good quality meme t-shirts
+  High quality, well-fitting meme t-shirts
   {% end %}
-
 
 </links-page>
 
