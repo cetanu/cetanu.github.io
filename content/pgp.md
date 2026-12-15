@@ -1,179 +1,11 @@
 +++
-title = "Cryptography tools"
+title = ""
 description = "A client-side utility to encrypt messages for Vasilios Syrakis using his public PGP key, or verify digital signatures sent by him."
 +++
 
 <script src="https://cdn.jsdelivr.net/npm/openpgp@5.11.2/dist/openpgp.min.js" defer></script>
 
-<style>
-.pgp-container {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-}
-
-.pgp-card {
-  background-color: var(--fg-muted-1);
-  border: 1px solid var(--fg-muted-2);
-  border-radius: var(--rounded-corner);
-  box-shadow: var(--edge-highlight), var(--shadow);
-  padding: 1.5rem;
-}
-
-.pgp-tabs {
-  display: flex;
-  gap: 0.5rem;
-  border-bottom: 2px solid var(--fg-muted-2);
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.5rem;
-  display: flex;
-}
-
-.pgp-tab-btn {
-  background: transparent;
-  border: none;
-  color: var(--fg-muted-4);
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 0.5rem 1rem;
-  border-radius: var(--rounded-corner-small);
-  transition: all var(--transition);
-}
-
-.pgp-tab-btn:hover {
-  color: var(--fg-color);
-  background-color: var(--fg-muted-1);
-}
-
-.pgp-tab-btn.active {
-  color: var(--accent-color);
-  background-color: var(--fg-muted-2);
-}
-
-.pgp-panel {
-  display: none;
-}
-
-.pgp-panel.active {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.pgp-input-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.pgp-input-group label {
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--fg-color);
-}
-
-.pgp-textarea {
-  width: 100%;
-  min-height: 160px;
-  background-color: var(--fg-muted-1);
-  border: 1px solid var(--fg-muted-2);
-  border-radius: var(--rounded-corner-small);
-  color: var(--fg-color);
-  font-family: var(--font-monospace, monospace);
-  font-size: 0.85rem;
-  padding: 0.75rem;
-  resize: vertical;
-  transition: border-color var(--transition);
-}
-
-.pgp-textarea:focus {
-  outline: none;
-  border-color: var(--accent-color);
-}
-
-.pgp-button-row {
-  display: flex;
-  justify-content: flex-start;
-  gap: 1rem;
-  align-items: center;
-}
-
-.pgp-btn {
-  background-color: var(--accent-color);
-  color: var(--contrast-color, #000);
-  border: none;
-  border-radius: var(--rounded-corner-small);
-  padding: 0.6rem 1.2rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity var(--transition), transform var(--transition);
-}
-
-.pgp-btn:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-}
-
-.pgp-btn:active {
-  transform: translateY(0);
-}
-
-.pgp-btn-secondary {
-  background-color: var(--fg-muted-2);
-  color: var(--fg-color);
-}
-
-.pgp-btn-secondary:hover {
-  background-color: var(--fg-muted-3);
-  opacity: 1;
-}
-
-.pgp-status {
-  padding: 0.75rem;
-  border-radius: var(--rounded-corner-small);
-  font-size: 0.9rem;
-  font-weight: 600;
-  display: none;
-}
-
-.pgp-status.success {
-  display: block;
-  background-color: rgba(40, 167, 69, 0.15);
-  border: 1px solid rgb(40, 167, 69);
-  color: #28a745;
-}
-
-.pgp-status.error {
-  display: block;
-  background-color: rgba(220, 53, 69, 0.15);
-  border: 1px solid rgb(220, 53, 69);
-  color: #dc3545;
-}
-
-.pgp-status.info {
-  display: block;
-  background-color: var(--fg-muted-2);
-  border: 1px solid var(--fg-muted-3);
-  color: var(--fg-color);
-}
-
-.pgp-key-badge {
-  font-size: 0.8rem;
-  font-family: var(--font-monospace, monospace);
-  background-color: var(--fg-muted-2);
-  border: 1px solid var(--fg-muted-3);
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  align-self: flex-start;
-  color: var(--fg-color);
-}
-</style>
-
-## Need to send me something confidential?
+### Need to send me something confidential?
 
 You can use this utility to encrypt your message. Your input is not handled by
 any server and is processed purely in the browser.
@@ -259,10 +91,7 @@ originated from me.
   ### My public key
   <div class="pgp-card">
     <div id="key-badge" class="pgp-key-badge">Loading PGP public key...</div>
-    <div
-      id="key-fingerprint"
-      style="font-size: 0.75rem; color: var(--fg-muted-4); font-family: var(--font-monospace, monospace); margin-top: 0.5rem;"
-    >
+    <div id="key-fingerprint">
       Fetching public key metadata...
     </div>
     <div id="key-status" class="pgp-status info" style="margin-top: 0.75rem;">
