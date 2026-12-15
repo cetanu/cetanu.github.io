@@ -13,7 +13,7 @@ tags = ["software", "infrastructure", "architecture", "devops", "kubernetes"]
 go_to_top = true
 +++
 
-# My introduction to Kubernetes
+## My introduction to Kubernetes
 
 Like many people I heard about kubernetes because it was software from Google
 that people were hyped about. I understood a little bit about it - it's a
@@ -30,7 +30,7 @@ While working in the industry, I was happy to let other people deal with this
 perceived complexity. I was willing to let them work out all the problems and
 figure out how to offer kubernetes to me as an end-user.
 
-# Post-layoff
+## Post-layoff
 
 However, as time went on, it seemed that the entire industry made a decision to
 adopt kubernetes, even if the overheads and complexity were of some cost,
@@ -44,7 +44,7 @@ interview) and yet interviewers did not seem to be able to give me a picture of
 how they use kubernetes and what I would need to know in order to sufficiently
 operate their clusters/infrastructure.
 
-# Start of the learning journey
+## Start of the learning journey
 
 So after being laid off in March 2026, it became apparent that learning
 kubernetes would be a good idea. Later in May, when my video went viral and an
@@ -58,7 +58,7 @@ live-streams, approximately 2-3 hours each, I gathered a decent picture of the
 kubernetes landscape, a bit of history, and what tools people use to deploy and
 manage kubernetes in modern times.
 
-## 
+### Day one: the hard way
 
 The very first thing I did was started streaming on Twitch, with the stream
 title "Added Kubernetes to my CV, now I have to learn it" and opened a browser,
@@ -83,22 +83,30 @@ these low-level concerns. However, I am personally more in favor of getting
 something practical up and running quickly, and dealing with problems as they
 arise.
 
+### Bootstrapping with kubeadm
+
 So I started an argument with Gemini about Kelsey's guide, and it graciously
 agreed that no sane engineer would set up kubernetes by following that guide in
-a profession scenario. It led me to discover `kubeadm` which gave me a way to
+a professional scenario. It led me to discover `kubeadm` which gave me a way to
 bootstrap the cluster nodes in one command.
 
 I used this newly found tool to then set all the infrastructure up with
 Cloudformation, running the tool during the init of the EC2 instances via
-UserData. I successfully got a cluster running and then tried to use Helm to
-install "charts" to get a valheim server pod running.
+UserData: the control plane generated a join token and uploaded it to AWS
+Parameter Store, and the worker nodes pulled it down to join the cluster. I
+successfully got a cluster running and then tried to use Helm to install
+"charts" to get a Valheim server pod running.
 
 Using helm got a bit messy, and a bunch of pods were crashing, and to be honest
-I had no idea why. My hypothesis at the time was that the process of pushing
-YAML to kube via helm and kubectl was fragile and that it was running into
-issues with state becoming corrupted or partially deployed.
+I had no idea why. I ran into taints, tolerations, and a bunch of concepts I
+wasn't familiar with yet. My hypothesis at the time was that the process of
+pushing YAML to kube via helm and kubectl was fragile and that it was running
+into issues with state becoming corrupted or partially deployed.
 
-Finding myself frustrated, I took a break to think about what my next approach would be.
+Finding myself frustrated, I took a break to think about what my next approach
+would be.
+
+### Pivoting to Talos Linux and Pulumi
 
 I had a friend tell me about his setup where he doesn't run any helm
 commands against the cluster, but instead uses it to produce kubeconfigs as
@@ -109,122 +117,124 @@ peer so I decided to see what that was about. It sold this idea of an immutable
 kubernetes cluster which supposedly would prevent the kind of state corruption
 that I thought I was running into.
 
-At this stage I decided to completely pivot, use Talos Linux, and switch to
-Pulumi instead of Cloudformation for the infrastructure even though it would
-cost me some time in the learning process.
+At this stage I decided to completely pivot, replace the Ubuntu EC2s with Talos
+Linux, and switch to Pulumi instead of Cloudformation for the infrastructure
+even though it would cost me some time in the learning process.
 
-I quite enjoyed Pulumi; it feels like a type-checked infrastructure, which is
-cool. I used the golang SDK.
+I quite enjoyed Pulumi; it feels like type-checked infrastructure, which is
+cool. I used the golang SDK, so if the infrastructure code was invalid, it
+simply wouldn't compile.
 
 After a bunch of troubleshooting and looking at logs of pods, and feeding those
-logs into Gemini, I discovered that there was a bootstrap dependency issue
-where other pods like Argo required that AWS CCM was setup before it would work
-properly.
+logs into Gemini, I discovered that the fragility I thought I was fighting was
+actually a bootstrap ordering issue: Argo CD was trying to manage everything
+from the start, including setting up AWS CCM (Cloud Controller Manager), but
+Argo and other pods needed AWS CCM to already be running before they could
+create resources in AWS properly.
 
-After this, it was pretty smooth sailing. I could add CRDs and charts to my
-gitrepo and argo would pick them up and provision pods quickly. I started to
-thinkabout how to platformatize everything that I'd built but I realised that
-thiscan become quite subjective, and so for this article I won't go into that
-atall, but the options that I was aware of were tools like KubeVela,
-Crossplane,and Backstage.
+After sorting out that ordering issue, it was pretty smooth sailing. I could
+add CRDs and charts to my git repo and Argo would pick them up and provision
+pods in seconds. I got the Valheim game server running and logged into it as a
+test, and even spun up a cats server.
 
-{% alert(warning=true) %}
-Still writing this up
-{% end %}
+### Platformatizing it
+
+Once I had a working cluster, I started to think about what this would look
+like in a professional setting. You wouldn't want to force every developer to
+learn Helm, pods, deployments, stateful sets, and services just to push YAML
+into a git repo and get their app running.
+
+I looked into options like KubeVela, Crossplane, and Backstage. The one I liked
+most was the Open Application Model (OAM) implemented by KubeVela, which lets
+you wrap Kubernetes resources into standardized components (like a web service
+or a worker service) so developers only have to provide minimal YAML that
+expands into the full Kubernetes config. I even refactored my existing pods
+into OAM apps.
+
+Eventually I realised that platformatizing everything becomes quite subjective
+and depends heavily on where you work and what your org actually needs, so I
+decided to stop there.
+
+## Two paths
+
+Stepping back and reflecting on everything I learned, I think there are really
+only two pathways when it comes to running Kubernetes.
+
+### Managed Kubernetes
+
+For 90% of teams, this is a no-brainer. If you're already in the cloud and
+don't have unusually restrictive requirements, use a managed service like EKS,
+GKE, or AKS, pair it with GitOps (like Argo CD), and call it a day.
+
+It's especially sensible at small scale. You do accept some vendor lock-in
+(for example, EKS nudges you into the AWS ecosystem and things like
+Bottlerocket), but for most organisations that trade-off is well worth not
+having to babysit control planes.
+
+### Run your own cluster
+
+The other 10% is when you have a strong reason to avoid vendor lock-in, a real
+need for multi-cloud (especially mixed with bare metal), or you're in the
+business of offering a managed Kubernetes service yourself. Amazon can't use
+someone else's managed Kubernetes, so of course they have to run their own
+clusters.
+
+If you do go down this route and want to skip most of the pain I hit early on,
+the cleanest stack I found is:
+
+* **Talos Linux** for an immutable, purpose-built Kubernetes OS
+* **Terraform or Pulumi** to provision and bootstrap the cluster
+* **Argo CD** to manage workloads via GitOps
+
+Running my own cluster was the path I took, and it satisfied my curiosity - just
+like deploying a single Valheim server on Kubernetes was a fun learning
+exercise. In hindsight though, rolling your own cluster is overkill for most
+real-world scenarios. If I were setting up Kubernetes in a future role on a
+cloud provider without strict constraints, I'd just reach for a managed
+solution.
+
+## What I still need to learn
+
+Compression is useful, but I'm not pretending 7 streams made me a seasoned
+operator. Looking at the gaps between where I am now and being genuinely
+proficient with Kubernetes in production, there are four areas I'd need to dig
+into next:
+
+1. **The core Kubernetes model:** Right now my understanding of a lot of the
+   primitives is surface-level. I've used Pods, Services, and a ConfigMap (which
+   I mostly treated as a way to hand a file to a pod), but I'd need to properly
+   understand Secrets and secret providers, Namespaces, ServiceAccounts, and the
+   real distinctions between Pods, Deployments, StatefulSets, Services,
+   Ingresses, and NodePorts. Being able to answer the classic interview
+   question *"What actually happens when you run `kubectl apply -f
+   deployment.yaml`?"* end-to-end is a good benchmark here.
+2. **GitOps, CRDs, and templating:** Going deeper into how CRDs and controllers
+   like Argo CD continuously reconcile cluster state. On the packaging side, I'd
+   want to read through popular Helm charts to see what standard practices look
+   like, and also learn Kustomize (which is built right into `kubectl`).
+3. **Operational concerns:** The day-two stuff that matters once real traffic
+   hits a cluster - autoscaling worker nodes with tools like Cluster Autoscaler
+   or Karpenter, networking with Cilium, and proper logging and observability
+   with something like VictoriaMetrics or Prometheus and Grafana.
+4. **Writing a custom Operator:** Building my own Operator from scratch to solve
+   a real problem, which forces you to actually understand how CRDs and
+   reconciliation loops work under the hood (and conveniently also comes up in
+   Kubernetes interviews).
+
+At the moment, there isn't much I personally need Kubernetes for, so those
+deeper operational pieces are hard to truly internalize outside of a
+professional setting.
+
+## Conclusion
+
+That's the compressed version of going from 12 years of ignoring Kubernetes to
+having a working, GitOps-managed cluster. If you're a mid-level or senior
+engineer who has been putting it off and wants to skip some of the early
+suffering, hopefully this gives you a faster starting point - and maybe now you
+can add Kubernetes to your CV as well.
+
+If you'd rather watch the video version of this story, you can check it out
+below:
 
 {{ youtube(id="V8iT_2YHtns") }}
-
-<!--
-
-< here is where I boil the entire article to its essence >
-
-Two paths:
-
-## Managed-k8s
-
-* No-brainer
-* Good for small scale
-* EKS - Locked into AWS Bottlerocket
-* GKE - ???
-* AKS - ???
-
-## Run-Your-Own-Cluster
-
-* Don't want vendor lock-in
-* Strong need for multi-cloud, especially mixed with baremetal
-* 
-
----
-
-# notes
-
-
-* looked up docs on kubernetes.org
-
-* kubernetes the hard way
-- manually provisioning kube nodes with AWS
-- hated it, wanted something more polished
-- started asking LLMs about better ways
-
-* discovered kubeadm
-- started using cloudformation to provision the nodes
-- created token on the control-plane via userdata script
-- uploaded the token to AWS ParameterStore
-- worker nodes pulled the token and joined cluster
-- tried using Helm to provision pods and such
-
-* discovered Talos linux
-- Replaced the EC2s (Ubuntu) with Talos
-- Rewrote the Cloudformation into Pulumi
-- Used a Pulumi library to do the Talos bootstrapping
-- Looots of troubleshooting
-- Found that AWS CCM was a dependency of Argo
-- Fixed the bootstrap, Argo working
-- Started deploying pods
-- Logged into Valheim game server as a test
-- Made a cats server
-
-* Started thinking about how to really platformatize kube
-- found KubeVela
-- learnt about the OAM (Open Application Model)
-- refactored existing pods into OAM apps
-- we are now here
-
-
-
-
-
-
-
----
-
-
-Of course, it's obvious that people do this usually as an exercise to learn
-kubernetes in whatever way they can, as did I with my recent adventure to
-deploy a single valheim server.
-
-
-
-At a kubernetes interview they may ask you about Operators and CRDs. Also there
-is a question like "What exactly happens when you run kubectl apply -f
-deployment.yaml"?
-
-kubestronaut
-
-
-short: what is the best piece of advice you've ever gotten?
-
-video: recent experience with interviews
-* coding portion
-    - fundamental knowledge of DSA
-    - methodical approach:
-        * making a naive version first
-        * addressing edge cases
-        * optimizing performance
-        * awareness of time/space complexity
-        * communication the entire way through - justifying tradeoffs
-* system design
-    - requirements gathering to a professional degree
-        * understand what the hiring company wants/needs
-        -->
 
