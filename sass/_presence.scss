@@ -1,0 +1,62 @@
+#presence-cursor-layer {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 9999;
+	pointer-events: none;
+}
+
+.presence-cursor {
+	position: absolute;
+	width: 1.5rem;
+	height: 1.5rem;
+	transform: translate(-50%, -50%);
+	transition: left 50ms linear, top 50ms linear;
+}
+
+.presence-cursor::before {
+	position: absolute;
+	inset: 2px;
+	background: var(--ghost-color, #dda0dd);
+	clip-path: polygon(
+		25% 0, 75% 0, 75% 12.5%, 87.5% 12.5%, 87.5% 25%, 100% 25%,
+		100% 75%, 87.5% 75%, 87.5% 87.5%, 75% 87.5%, 75% 100%,
+		62.5% 87.5%, 50% 100%, 37.5% 87.5%, 25% 100%, 25% 87.5%,
+		12.5% 87.5%, 12.5% 75%, 0 75%, 0 25%, 12.5% 25%,
+		12.5% 12.5%, 25% 12.5%
+	);
+	content: "";
+	filter:
+		drop-shadow(0 2px 0 #161016)
+		drop-shadow(2px 0 0 #161016)
+		drop-shadow(-2px 0 0 #161016);
+}
+
+.presence-cursor::after {
+	position: absolute;
+	top: 10px;
+	left: 8px;
+	width: 2px;
+	height: 3px;
+	background: #161016;
+	box-shadow: 6px 0 #161016;
+	content: "";
+}
+
+.presence-cursor[data-variant="1"] {
+	--ghost-color: #f3b662;
+}
+
+.presence-cursor[data-variant="2"] {
+	--ghost-color: #eccbec;
+}
+
+.presence-cursor[data-variant="3"] {
+	--ghost-color: #f66151;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.presence-cursor {
+		transition: none;
+	}
+}

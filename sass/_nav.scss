@@ -1,0 +1,303 @@
+@use "box";
+
+#site-nav {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	width: min(var(--container-width), 92%);
+	margin: 0 auto;
+	background-color: rgb(22 16 22 / 0.94);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	border-bottom: 1px solid var(--magus-border);
+}
+
+#site-nav .skip-link {
+	position: absolute;
+	left: -9999px;
+	top: 0;
+	padding: 0.5rem 0.75rem;
+	background-color: var(--magus-plum);
+	color: var(--magus-bg);
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	font-weight: 700;
+	text-decoration: none;
+	z-index: 300;
+}
+
+#site-nav .skip-link:focus {
+	left: 0;
+}
+
+#site-nav nav ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: stretch;
+	justify-content: flex-end;
+	gap: 0.125rem;
+	flex-wrap: wrap;
+}
+
+#site-nav nav li {
+	display: flex;
+	align-items: stretch;
+}
+
+#site-nav nav #home {
+	margin-inline-end: auto;
+}
+
+#site-nav nav a,
+#site-nav nav button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.95rem 0.7rem;
+	background: transparent;
+	border: none;
+	color: var(--magus-fg-lavender);
+	font-family: var(--font-ui);
+	font-size: 0.875rem;
+	font-weight: 500;
+	text-decoration: none;
+	cursor: pointer;
+	transition: color var(--ease), background-color var(--ease);
+}
+
+#site-nav nav #home a {
+	padding-inline: 0.7rem;
+	color: var(--magus-plum);
+	font-weight: 700;
+	font-size: 0.95rem;
+	letter-spacing: -0.01em;
+}
+
+.brand-cursor {
+	display: inline-block;
+	width: 0.48rem;
+	height: 0.95rem;
+	background-color: var(--magus-plum);
+	opacity: 0.85;
+	animation: magus-blink 1.25s steps(2, start) infinite;
+	transition: background-color var(--ease);
+}
+
+@keyframes magus-blink {
+	0%, 49% { opacity: 0.85; }
+	50%, 100% { opacity: 0.15; }
+}
+
+#site-nav nav a.active {
+	background-color: var(--magus-bg-accent);
+	color: var(--magus-plum);
+}
+
+#site-nav nav #home a.active {
+	background-color: transparent;
+	color: var(--magus-plum);
+}
+
+#site-nav nav a:hover,
+#site-nav nav #home a:hover {
+	background-color: var(--magus-hover-bg);
+	color: var(--magus-hover-fg);
+}
+
+#site-nav nav #home a:hover .brand-cursor {
+	background-color: var(--magus-hover-fg);
+}
+
+#site-nav nav #search {
+	align-items: center;
+	margin-inline-start: 0.35rem;
+}
+
+#site-nav nav #search-toggle {
+	padding: 0.25rem 0.5rem;
+	@include box.base(var(--magus-bg-alt));
+	color: var(--magus-fg-lavender);
+	font-family: var(--font-mono);
+	font-size: 0.78rem;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+#site-nav nav #search-toggle:hover,
+#site-nav nav #search-toggle[aria-expanded="true"] {
+	@include box.hover;
+}
+
+/* Command-palette search drawer */
+#search-container {
+	padding: 0.75rem 0 0.85rem;
+	border-top: 1px solid var(--magus-border);
+}
+
+#search-container[hidden] {
+	display: none;
+}
+
+.search-input-wrap {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	background-color: var(--magus-bg-deep);
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	box-shadow: var(--magus-shadow);
+	padding: 0.55rem 0.75rem;
+	transition: border-color var(--ease);
+}
+
+.search-input-wrap:focus-within {
+	border-color: var(--magus-plum);
+}
+
+.search-prompt {
+	font-family: var(--font-mono);
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: var(--magus-plum);
+	user-select: none;
+}
+
+#search-bar {
+	flex: 1 1 auto;
+	width: 100%;
+	background: transparent;
+	border: none;
+	color: var(--magus-fg);
+	font-family: var(--font-mono);
+	font-size: 0.875rem;
+	outline: none;
+}
+
+#search-bar::placeholder {
+	color: var(--magus-comment);
+}
+
+.search-hint {
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	color: var(--magus-comment);
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-sm);
+	padding: 0.1rem 0.35rem;
+	letter-spacing: 0.06em;
+	user-select: none;
+}
+
+#search-results-container {
+	margin-top: 0.5rem;
+	background-color: var(--magus-bg-deep);
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	box-shadow: var(--magus-shadow);
+	max-height: 22rem;
+	overflow-y: auto;
+}
+
+#search-results-container[hidden] {
+	display: none;
+}
+
+#search-results {
+	display: flex;
+	flex-direction: column;
+}
+
+.search-result {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 0.7rem 0.85rem;
+	border-bottom: 1px solid rgb(70 64 70 / 0.5);
+	text-decoration: none;
+	color: var(--magus-fg-muted);
+	transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.search-result:last-child {
+	border-bottom: none;
+}
+
+.search-result:hover,
+.search-result.is-selected {
+	background-color: var(--magus-hover-bg);
+	border-bottom-color: var(--magus-hover-rule);
+	color: var(--magus-hover-fg);
+}
+
+.search-result .result-title {
+	font-family: var(--font-ui);
+	font-size: 0.92rem;
+	font-weight: 700;
+	color: var(--magus-orchid);
+	transition: color var(--ease);
+}
+
+.search-result:hover .result-title,
+.search-result.is-selected .result-title {
+	@include box.hover-fg;
+}
+
+.search-result .result-snippet {
+	font-family: var(--font-reading);
+	font-size: 0.82rem;
+	line-height: 1.5;
+	color: var(--magus-comment);
+	transition: color var(--ease);
+}
+
+.search-result:hover .result-snippet,
+.search-result.is-selected .result-snippet {
+	@include box.hover-fg-muted;
+}
+
+.search-result .result-snippet mark {
+	background-color: var(--magus-bg-hl);
+	color: var(--magus-amber);
+	border-radius: var(--radius-sm);
+	padding: 0 0.15em;
+	transition: background-color var(--ease), color var(--ease);
+}
+
+.search-result:hover .result-snippet mark,
+.search-result.is-selected .result-snippet mark {
+	background-color: var(--magus-hover-fg);
+	color: var(--magus-hover-bg);
+}
+
+.search-empty {
+	padding: 0.85rem;
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	color: var(--magus-comment);
+}
+
+@media (max-width: 600px) {
+	#site-nav nav #home {
+		flex: 1 0 100%;
+		border-bottom: 1px solid rgb(70 64 70 / 0.45);
+	}
+
+	#site-nav nav #home a {
+		padding: 0.7rem 0.55rem;
+	}
+
+	#site-nav nav ul {
+		justify-content: flex-start;
+	}
+
+	#site-nav nav a {
+		padding: 0.65rem 0.55rem;
+		font-size: 0.82rem;
+	}
+
+	#site-nav nav #search {
+		margin-inline-start: auto;
+	}
+}

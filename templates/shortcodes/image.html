@@ -1,0 +1,32 @@
+{%- set image_classes = [] -%}
+{%- if full -%}
+	{%- set image_classes = image_classes | concat(with="full") -%}
+{%- endif -%}
+{%- if full_bleed -%}
+	{%- set image_classes = image_classes | concat(with="full-bleed") -%}
+{%- endif -%}
+{%- if start -%}
+	{%- set image_classes = image_classes | concat(with="start") -%}
+{%- endif -%}
+{%- if end -%}
+	{%- set image_classes = image_classes | concat(with="end") -%}
+{%- endif -%}
+{%- if pixels -%}
+	{%- set image_classes = image_classes | concat(with="pixels") -%}
+{%- endif -%}
+{%- if transparent -%}
+	{%- set image_classes = image_classes | concat(with="transparent") -%}
+{%- endif -%}
+{%- if no_hover -%}
+	{%- set image_classes = image_classes | concat(with="no-hover") -%}
+{%- endif -%}
+
+{%- set class_str = image_classes | join(sep=" ") -%}
+
+{%- if url_min -%}
+	<a href="{{ url }}">
+		<img{% if class_str %} class="{{ class_str }}"{% endif %}{% if alt %} alt="{{ alt }}"{% endif %} src="{{ url_min }}" loading="lazy" decoding="async" />
+	</a>
+{%- else -%}
+	<img{% if class_str %} class="{{ class_str }}"{% endif %}{% if alt %} alt="{{ alt }}"{% endif %} src="{{ url }}" loading="lazy" decoding="async" />
+{%- endif -%}

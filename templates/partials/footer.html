@@ -1,0 +1,30 @@
+<footer id="site-footer">
+	<div class="footer-statusline">
+		<div class="footer-left">
+			{%- if config.extra.footer.socials %}
+				<ul id="socials" aria-label="Social links">
+					{%- for link in config.extra.footer.socials %}
+						<li>
+							<a href="{{ link.url | safe }}" rel="noopener me" title="{{ link.name }}" aria-label="{{ link.name }}">
+								<span class="footer-social-icon" style="-webkit-mask-image: url(/img/social/{{ link.icon }}.svg); mask-image: url(/img/social/{{ link.icon }}.svg);" aria-hidden="true"></span>
+							</a>
+						</li>
+					{%- endfor %}
+				</ul>
+			{%- endif %}
+		</div>
+
+		<div class="footer-meta">
+			{%- if config.extra.footer.show_copyright %}
+				<span>&copy; {{ config.title }}, {{ now() | date(format="%Y") }}</span>
+			{%- endif %}
+
+			{%- if config.extra.footer.show_powered_by %}
+				<span class="footer-sep" aria-hidden="true">│</span>
+				<span>
+					Powered by <a href="https://www.getzola.org" rel="noopener noreferrer">Zola</a>
+				</span>
+			{%- endif %}
+		</div>
+	</div>
+</footer>

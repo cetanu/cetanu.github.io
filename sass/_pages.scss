@@ -1,0 +1,383 @@
+@use "box";
+
+/* Links page (/links/) */
+.section-content:has(links-page) > .page-header {
+	display: none;
+}
+
+links-page {
+	display: block;
+	max-width: 460px;
+	margin: 0.75rem auto 2rem;
+}
+
+links-page > ul {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	list-style: none !important;
+	padding-inline-start: 0 !important;
+	margin: 0 !important;
+}
+
+links-page > ul > li {
+	margin: 0 !important;
+}
+
+links-page > ul > li::marker {
+	content: none !important;
+}
+
+links-page hr {
+	margin: 1.5rem 0 !important;
+}
+
+.linkspage-btn {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	text-decoration: none;
+	@include box.base(var(--magus-bg-alt), $elevated: true, $radius: var(--radius-md));
+	padding: 0.9rem 1.15rem;
+	color: var(--magus-orchid);
+	font-family: var(--font-ui);
+	font-weight: 700;
+	text-align: left;
+	position: relative;
+}
+
+.linkspage-btn::after {
+	content: "↗";
+	position: absolute;
+	right: 1rem;
+	top: 50%;
+	transform: translateY(-50%);
+	font-family: var(--font-mono);
+	font-size: 0.85rem;
+	color: var(--magus-border-bright);
+	transition: color var(--ease), transform var(--ease);
+}
+
+.linkspage-btn:hover {
+	@include box.hover($elevated: true);
+}
+
+.linkspage-btn:hover::after {
+	@include box.hover-fg;
+	transform: translate(2px, calc(-50% - 2px));
+}
+
+.linkspage-heading {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding-right: 1.5rem;
+}
+
+.linkspage-caption {
+	display: block;
+	margin-top: 0.25rem;
+	padding-left: 1.9rem;
+	padding-right: 1.5rem;
+	color: var(--magus-fg-muted);
+	font-family: var(--font-reading);
+	font-size: 0.86rem;
+	font-weight: 400;
+	line-height: 1.45;
+	transition: color var(--ease);
+}
+
+.linkspage-btn:hover .linkspage-caption {
+	@include box.hover-fg-muted;
+}
+
+.linkspage-icon {
+	flex-shrink: 0;
+	width: 1.2rem;
+	height: 1.2rem;
+	background-color: var(--magus-plum);
+	mask-size: contain;
+	mask-repeat: no-repeat;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	transition: background-color var(--ease);
+}
+
+.linkspage-btn:hover .linkspage-icon {
+	@include box.hover-icon;
+}
+
+/* FAQ game cards (/faq/) */
+.game-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+	gap: 1rem;
+	margin-block: 1.25rem;
+}
+
+.game-card {
+	@include box.base(var(--magus-bg-deep), $elevated: true, $radius: var(--radius-md));
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	text-decoration: none;
+	color: inherit;
+}
+
+.game-card:hover {
+	@include box.hover($elevated: true);
+}
+
+.game-card-image-wrapper {
+	overflow: hidden;
+	width: 100%;
+	height: 108px;
+	border-bottom: 1px solid var(--magus-border);
+	position: relative;
+	transition: border-color var(--ease);
+}
+
+.game-card:hover .game-card-image-wrapper {
+	@include box.hover-divider(bottom);
+}
+
+.game-card-image-wrapper img {
+	margin: 0 !important;
+	box-shadow: none !important;
+	border: none !important;
+	border-radius: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	object-fit: cover !important;
+	filter: saturate(0.92);
+	transition: transform 220ms ease, filter 220ms ease;
+}
+
+.game-card:hover .game-card-image-wrapper img {
+	transform: scale(1.04);
+	filter: saturate(1.06);
+}
+
+.game-card-content {
+	padding: 0.7rem 0.8rem;
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+	justify-content: center;
+}
+
+.game-card-title {
+	font-family: var(--font-ui);
+	font-size: 0.92rem;
+	font-weight: 700;
+	margin: 0;
+	line-height: 1.25;
+	color: var(--magus-orchid);
+	transition: color var(--ease);
+}
+
+.game-card:hover .game-card-title {
+	@include box.hover-fg;
+}
+
+.game-card-subtitle {
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	color: var(--magus-bronze);
+	margin-top: 0.3rem;
+	margin-bottom: 0;
+	transition: color var(--ease);
+}
+
+.game-card:hover .game-card-subtitle {
+	@include box.hover-fg-muted;
+}
+
+/* PGP utility (/pgp/) */
+.pgp-container {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+.pgp-card {
+	background-color: var(--magus-bg-alt);
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	box-shadow: var(--magus-shadow);
+	padding: 1.4rem 1.5rem;
+}
+
+.pgp-tabs {
+	display: flex;
+	gap: 0.35rem;
+	border-bottom: 1px solid var(--magus-border);
+	margin-bottom: 1.4rem;
+}
+
+.pgp-tab-btn {
+	background: transparent;
+	border: none;
+	border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+	color: var(--magus-comment);
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	cursor: pointer;
+	padding: 0.65rem 1rem;
+	transition: color var(--ease), background-color var(--ease);
+}
+
+.pgp-tab-btn:hover {
+	color: var(--magus-amber);
+	background-color: var(--magus-bg-hl);
+}
+
+.pgp-tab-btn.active {
+	color: var(--magus-plum);
+	background-color: var(--magus-bg-accent);
+}
+
+.pgp-panel {
+	display: none;
+}
+
+.pgp-panel.active {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.pgp-input-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+}
+
+.pgp-input-group label {
+	font-family: var(--font-mono);
+	font-weight: 600;
+	font-size: 0.76rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--magus-bronze);
+}
+
+.pgp-textarea {
+	width: 100%;
+	min-height: 160px;
+	background-color: var(--magus-bg-deep);
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	color: var(--magus-fg);
+	font-family: var(--font-mono);
+	font-size: 0.82rem;
+	line-height: 1.55;
+	padding: 0.8rem 0.9rem;
+	resize: vertical;
+	transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.pgp-textarea:focus {
+	outline: none;
+	border-color: var(--magus-plum);
+}
+
+.pgp-textarea::placeholder {
+	color: var(--magus-comment);
+}
+
+.pgp-button-row {
+	display: flex;
+	justify-content: flex-start;
+	gap: 0.75rem;
+	align-items: center;
+}
+
+.pgp-btn {
+	background-color: var(--magus-plum);
+	color: var(--magus-bg);
+	border: 1px solid var(--magus-plum);
+	border-radius: var(--radius-sm);
+	box-shadow: var(--magus-shadow);
+	padding: 0.55rem 1.15rem;
+	font-family: var(--font-mono);
+	font-size: 0.78rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	cursor: pointer;
+	transition: background-color var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.pgp-btn:hover {
+	@include box.hover;
+}
+
+.pgp-btn-secondary {
+	@include box.base(var(--magus-bg-deep));
+	color: var(--magus-fg-lavender);
+}
+
+.pgp-btn-secondary:hover {
+	@include box.hover;
+}
+
+.pgp-status {
+	padding: 0.7rem 0.9rem;
+	border-radius: var(--radius-sm);
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	font-weight: 600;
+	display: none;
+}
+
+.pgp-status.success {
+	display: block;
+	background-color: rgb(243 182 98 / 0.12);
+	border: 1px solid var(--magus-amber);
+	color: var(--magus-amber);
+}
+
+.pgp-status.error {
+	display: block;
+	background-color: rgb(246 97 81 / 0.12);
+	border: 1px solid var(--magus-crimson);
+	color: var(--magus-crimson);
+}
+
+.pgp-status.info {
+	display: block;
+	background-color: var(--magus-bg-accent);
+	border: 1px solid var(--magus-plum);
+	color: var(--magus-orchid);
+}
+
+.pgp-key-badge {
+	font-size: 0.76rem;
+	font-family: var(--font-mono);
+	line-height: 1.5;
+	background-color: var(--magus-bg-deep);
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	box-shadow: var(--magus-shadow);
+	padding: 0.9rem 1rem;
+	color: var(--magus-fg-lavender);
+	white-space: pre-wrap;
+	word-break: break-all;
+	overflow-x: auto;
+}
+
+#key-fingerprint {
+	font-size: 0.76rem;
+	color: var(--magus-bronze);
+	font-family: var(--font-mono);
+	margin-top: 0.75rem;
+	white-space: pre-line;
+}

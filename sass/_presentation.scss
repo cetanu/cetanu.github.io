@@ -1,0 +1,29 @@
+@use "box";
+
+body.presentation-mode #presentation-mode-toggle {
+	background-color: var(--magus-plum);
+	border-color: var(--magus-plum);
+	color: var(--magus-bg);
+	font-weight: 700;
+}
+
+body.presentation-mode #presentation-mode-toggle:hover {
+	@include box.hover;
+}
+
+/* Dim inactive content children in presentation mode */
+body.presentation-mode article > *:not(#banner-container):not(#heading):not(#buttons-container):not(nav):not(hr):not(.active-element) {
+	opacity: 0.16;
+	filter: blur(2.5px);
+	transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease;
+}
+
+/* Bring active section into focus */
+body.presentation-mode article > *.active-element {
+	opacity: 1 !important;
+	filter: none !important;
+	transform: scale(1.015);
+	transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease;
+	z-index: 10;
+	position: relative;
+}

@@ -1,0 +1,45 @@
+{%- if paginator.pages -%}
+	{%- set pages = paginator.pages -%}
+{%- elif section.pages -%}
+	{%- set pages = section.pages -%}
+{%- else -%}
+	{%- set pages = term.pages -%}
+{%- endif -%}
+
+<div id="article-list">
+	{%- for page in pages %}
+		<article class="article-entry{% if page.draft %} is-draft{% endif %}">
+			<a class="article-entry-overlay" href="{{ page.permalink | safe }}" aria-label="{{ page.title }}"></a>
+			<div class="article-entry-meta">
+				{%- if page.date %}
+					<time datetime="{{ page.date | date(format='%+') }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+				{%- endif %}
+				{%- if config.extra.show_reading_time %}
+					<span class="meta-sep" aria-hidden="true">·</span>
+					<span>{{ page.reading_time }} min</span>
+				{%- endif %}
+				{%- if page.draft %}
+					<span class="draft-badge">DRAFT</span>
+				{%- endif %}
+			</div>
+
+			<h2 class="article-entry-title">
+				<a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+			</h2>
+
+			{%- if page.description %}
+				<p class="article-entry-desc">{{ page.description }}</p>
+			{%- endif %}
+
+			{%- if page.taxonomies %}
+				{%- for name, taxon in page.taxonomies %}
+					<ul class="tags">
+						{%- for item in taxon %}
+							<li><a class="tag" href="{{ get_taxonomy_url(kind=name, name=item) | safe }}">#{{ item }}</a></li>
+						{%- endfor %}
+					</ul>
+				{%- endfor %}
+			{%- endif %}
+		</article>
+	{%- endfor %}
+</div>

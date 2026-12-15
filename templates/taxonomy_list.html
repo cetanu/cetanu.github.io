@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header">
+	<h1>Tags</h1>
+	<div class="index-bar">
+		<span class="index-count">{{ terms | length }} tags</span>
+		<span class="index-rule" aria-hidden="true"></span>
+		<div class="index-actions">
+			<a class="cmd-link" href="{{ get_url(path='@/blog/_index.md') | safe }}">all posts</a>
+		</div>
+	</div>
+</header>
+
+<ul class="tag-index">
+	{%- for tag in terms %}
+		<li>
+			<a href="{{ tag.permalink | safe }}">
+				<span class="tag-name">#{{ tag.name }}</span>
+				<span class="tag-count">{{ tag.pages | length }}</span>
+			</a>
+		</li>
+	{%- endfor %}
+</ul>
+{% endblock content %}

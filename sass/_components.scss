@@ -1,0 +1,107 @@
+/* Responsive YouTube Embed */
+.embed-frame {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	margin: 1.75rem 0;
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+	box-shadow: var(--magus-shadow);
+	background-color: var(--magus-bg-deep);
+}
+
+.embed-frame .youtube-embed {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+/* 404 Terminal Frame */
+.not-found-frame {
+	margin: 2rem auto;
+	padding: 2rem;
+	background-color: var(--magus-bg-alt);
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	box-shadow: var(--magus-shadow);
+	outline: 1px solid rgb(221 160 221 / 0.35);
+	outline-offset: -6px;
+}
+
+.not-found-banner {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	font-family: var(--font-mono);
+	font-size: 0.78rem;
+	letter-spacing: 0.1em;
+	margin-bottom: 1.25rem;
+}
+
+.not-found-code {
+	background-color: var(--magus-crimson);
+	color: var(--magus-bg);
+	border-radius: var(--radius-sm);
+	font-weight: 700;
+	padding: 0.15rem 0.5rem;
+}
+
+.not-found-sep {
+	color: var(--magus-border-bright);
+}
+
+.not-found-label {
+	color: var(--magus-plum);
+	font-weight: 600;
+}
+
+.not-found-terminal {
+	margin: 0 0 1.4rem;
+	padding: 1rem 1.25rem;
+	background-color: var(--magus-bg-deep);
+	border: 1px solid var(--magus-plum);
+	border-radius: var(--radius-md);
+	outline: 1px solid var(--magus-plum);
+	outline-offset: -4px;
+	font-family: var(--font-mono);
+}
+
+.not-found-terminal-line {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	color: var(--magus-orchid-bright);
+	font-size: 0.92rem;
+	margin-bottom: 0.35rem;
+}
+
+.not-found-terminal-sub {
+	color: var(--magus-comment);
+	font-size: 0.8rem;
+}
+
+.not-found-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1.35rem;
+}
+
+/* Home page pixel ghost note */
+.ghost-note {
+	text-align: center;
+	font-family: var(--font-reading) !important;
+	font-size: 0.85rem !important;
+	color: var(--magus-comment) !important;
+	margin-top: 0.5rem !important;
+}
+
+/* Home page portrait heading rhythm */
+.home-content > h2:first-child {
+	margin-top: 0;
+	font-size: clamp(1.65rem, 3.2vw, 2.05rem);
+	color: var(--magus-orchid-bright);
+}

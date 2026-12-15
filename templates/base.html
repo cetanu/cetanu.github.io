@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ lang | default(value='en') }}">
+{% include "partials/head.html" %}
+<body id="top">
+{% block body %}
+	{%- if config.extra.nav.links %}
+		{% include "partials/nav.html" %}
+	{%- endif %}
+
+	<main id="main-content">
+		{% block content %}{% endblock content %}
+
+		{%- if config.build_search_index %}
+			<span id="search-index" hidden>{{ get_url(path="search_index." ~ config.default_language ~ ".json") | safe }}</span>
+		{%- endif %}
+	</main>
+
+	{% include "partials/footer.html" %}
+{% endblock body %}
+</body>
+</html>

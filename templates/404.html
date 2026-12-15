@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="not-found-frame">
+	<div class="not-found-banner">
+		<span class="not-found-code">ERR 404</span>
+		<span class="not-found-sep" aria-hidden="true">::</span>
+		<span class="not-found-label">NOT FOUND</span>
+	</div>
+
+	<div class="not-found-terminal">
+		<div class="not-found-terminal-line">
+			<strong>404 — Page Not Found</strong>
+		</div>
+		<div class="not-found-terminal-sub">status: no matching route</div>
+	</div>
+
+	<p>The page you requested does not exist or has moved elsewhere.</p>
+
+	<div class="not-found-actions">
+		<a class="cmd-btn cmd-btn-primary" href="{{ get_url(path='/') | safe }}">Return Home</a>
+		<a class="cmd-btn" href="{{ get_url(path='@/blog/_index.md') | safe }}">Browse Blog</a>
+	</div>
+</section>
+{% endblock content %}

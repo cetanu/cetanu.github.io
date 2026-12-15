@@ -1,7 +1,6 @@
 title = "Vasilios Syrakis"
-description = "A simple blog made with Zola and Duckquill"
+description = "Systems engineering, distributed architecture, performance, and technical writing by Vasilios Syrakis."
 base_url = "https://vsyrakis.dev"
-theme = "duckquill"
 
 compile_sass = true
 minify_html = true
@@ -20,33 +19,35 @@ bottom_footnotes = true
 github_alerts = true
 
 [markdown.highlighting]
-theme = "tokyo-night"
+theme = "magus"
+extra_themes = ["syntaxes/magus.json"]
 
 [extra]
 emoji_favicon = "🌘"
-accent_color = "plum"
 show_reading_time = true
 show_share_button = true
 scripts = ["presentation.js"]
-styles = ["presentation.css", "presence.css"]
 
 # Set this to the public HTTPS origin of the Phoenix app to enable presence.
-# For example: "https://presence.example.com"
 presence_server_url = "https://presence.vsyrakis.dev"
 
 [extra.nav]
-show_feed = false
-show_repo = false
 links = [
-	{ name = "Blog",     url = "@/blog/_index.md" },
-	{ name = "Links",    url = "@/links/_index.md" },
-	{ name = "FAQ",      url = "@/faq.md" },
-	{ name = "PGP",      url = "@/pgp.md" },
-	{ name = "CV",      url = "/cv" },
-    #{ url = "tags", name = "Tags" }
+	{ name = "Blog",  url = "@/blog/_index.md" },
+	{ name = "Links", url = "@/links/_index.md" },
+	{ name = "FAQ",   url = "@/faq.md" },
+	{ name = "PGP",   url = "@/pgp.md" },
+	{ name = "CV",    url = "/cv" },
 ]
 
 [extra.footer]
 show_copyright = true
 show_powered_by = true
-links = []
+socials = [
+	{ name = "YouTube",  url = "/youtube",  icon = "youtube" },
+	{ name = "X",        url = "/x",        icon = "x" },
+	{ name = "Twitch",   url = "/twitch",   icon = "twitch" },
+	{ name = "Discord",  url = "/discord",  icon = "discord" },
+	{ name = "GitHub",   url = "/github",   icon = "github" },
+	{ name = "LinkedIn", url = "/linkedin", icon = "linkedin" },
+]

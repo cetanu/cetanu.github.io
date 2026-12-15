@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="section-content">
+	{%- if section.title and section.title != "" %}
+		<header class="page-header">
+			<h1>{{ section.title }}</h1>
+			{%- if section.description %}
+				<p class="page-lead">{{ section.description }}</p>
+			{%- endif %}
+		</header>
+	{%- endif %}
+	{{ section.content | safe }}
+</div>
+{% endblock content %}

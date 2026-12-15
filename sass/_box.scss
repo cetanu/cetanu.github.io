@@ -1,0 +1,65 @@
+/* Shared interactive box module
+ * Bordered surface at rest; high-contrast amber fill with dark plum ink on hover.
+ */
+
+@mixin base($bg: var(--magus-bg-alt), $elevated: false, $radius: var(--radius-sm)) {
+	background-color: $bg;
+	border: 1px solid var(--magus-border);
+	border-radius: $radius;
+	box-shadow: var(--magus-shadow);
+
+	@if $elevated {
+		transition:
+			background-color var(--ease),
+			border-color var(--ease),
+			color var(--ease),
+			box-shadow var(--ease);
+	} @else {
+		transition:
+			background-color var(--ease),
+			border-color var(--ease),
+			color var(--ease);
+	}
+}
+
+@mixin hover($elevated: false) {
+	background-color: var(--magus-hover-bg);
+	border-color: var(--magus-hover-border);
+	color: var(--magus-hover-fg);
+
+	@if $elevated {
+		box-shadow: var(--magus-shadow-hover);
+	}
+}
+
+@mixin hover-fg {
+	color: var(--magus-hover-fg);
+}
+
+@mixin hover-fg-muted {
+	color: var(--magus-hover-fg-muted);
+}
+
+@mixin hover-icon {
+	background-color: var(--magus-hover-fg);
+}
+
+@mixin hover-divider($side: null) {
+	@if $side {
+		border-#{$side}-color: var(--magus-hover-rule);
+	} @else {
+		border-color: var(--magus-hover-rule);
+	}
+}
+
+@mixin hover-chip {
+	background-color: var(--magus-hover-tint);
+	border-color: var(--magus-hover-rule);
+	color: var(--magus-hover-fg);
+}
+
+@mixin hover-chip-active {
+	background-color: var(--magus-hover-fg);
+	border-color: var(--magus-hover-fg);
+	color: var(--magus-hover-bg);
+}

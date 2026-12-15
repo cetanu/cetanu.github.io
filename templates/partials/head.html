@@ -2,122 +2,75 @@
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-70KXRZ7CZM"></script>
 	<script>
-	  window.dataLayer = window.dataLayer || [];
-	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
-
-	  gtag('config', 'G-70KXRZ7CZM');
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-70KXRZ7CZM');
 	</script>
 
-	<!-- {{ now() | date(format='%F %a %R') }} -->
 	<meta charset="UTF-8" />
-	<meta name="description" content="{{ config.description }}" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<meta name="theme-color" content="{{ config.extra.accent_color | default(value='#9a9996') | safe }}" />
-	{%- if config.extra.accent_color_dark %}
-		<meta name="theme-color" content="{{ config.extra.accent_color_dark | safe }}" media="(prefers-color-scheme:dark)" />
-	{%- endif %}
-	{%- if config.extra.csp %}
-		{%- include "partials/csp.html" %}
-	{%- endif %}
+	<meta name="color-scheme" content="dark" />
+	<meta name="theme-color" content="#161016" />
+	<meta name="description" content="{% include 'partials/description.html' %}" />
 	<title>{% include "partials/title.html" %}</title>
-	<link rel="canonical" href="{{ current_url | default(value='/') | safe }}" />
+	<link rel="canonical" href="{{ current_url | default(value=config.base_url ~ '/') | safe }}" />
 
-	{%- if config.extra.comments %}
-		<link rel="me" href="https://{{ config.extra.comments.host }}/@{{ config.extra.comments.user }}" />
-        <meta name="fediverse:creator" content="@{{ config.extra.comments.user }}@{{ config.extra.comments.host }}" />
-	{%- endif %}
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet" />
 
 	{%- include "partials/favicon.html" %}
 
 	{%- if config.generate_feeds and config.feed_filenames %}
-		{% for feed in config.feed_filenames %}
-			{% if feed == "atom.xml" %}
-				<link rel="alternate" type="application/atom+xml" title="{{ config.title }} - Atom Feed" href="{{ get_url(path=feed) | safe }}">
-			{% elif feed == "rss.xml" %}
-				<link rel="alternate" type="application/rss+xml" title="{{ config.title }} - RSS Feed" href="{{ get_url(path=feed) | safe }}">
-			{% else %}
-				<link rel="alternate" href="{{ get_url(path=feed) | safe }}">
-			{% endif %}
-		{% endfor %}
-    {% endif %}
-
-	{%- include "partials/variables.html" %}
-
-	{%- set styles = [ "style.css" ] %}
-
-	{%- if config.extra.bundled_fonts %}
-		{%- set styles = styles | concat(with=["fonts.css"]) %}
+		{%- for feed in config.feed_filenames %}
+			{%- if feed == "atom.xml" %}
+				<link rel="alternate" type="application/atom+xml" title="{{ config.title }} — Atom Feed" href="{{ get_url(path=feed) | safe }}" />
+			{%- elif feed == "rss.xml" %}
+				<link rel="alternate" type="application/rss+xml" title="{{ config.title }} — RSS Feed" href="{{ get_url(path=feed) | safe }}" />
+			{%- else %}
+				<link rel="alternate" href="{{ get_url(path=feed) | safe }}" />
+			{%- endif %}
+		{%- endfor %}
 	{%- endif %}
 
-	{%- if page.extra.katex or section.extra.katex or config.extra.katex %}
-		{%- set styles = styles | concat(with=["katex.css"]) %}
-	{%- endif %}
+	<link rel="stylesheet" href="{{ get_url(path='style.css') | safe }}" />
 
 	{%- if config.extra.styles %}
-		{%- set styles = styles | concat(with=config.extra.styles) %}
+		{%- for style in config.extra.styles %}
+			<link rel="stylesheet" href="{{ get_url(path=style) | safe }}" />
+		{%- endfor %}
 	{%- endif %}
 
 	{%- if page.extra.styles %}
-		{%- set styles = styles | concat(with=page.extra.styles) %}
-	{%- elif section.extra.styles %}
-		{%- set styles = styles | concat(with=section.extra.styles) %}
-	{%- endif %}
-
-	{%- if not config.extra.debug.no_styles %}
-		{%- for style in styles %}
-			<link type="text/css" rel="stylesheet" href="{{ get_url(path=style) | safe }}" />
+		{%- for style in page.extra.styles %}
+			<link rel="stylesheet" href="{{ get_url(path=style) | safe }}" />
 		{%- endfor %}
-
-		{%- if config.markdown.highlight_code and config.markdown.highlight_theme == "css" %}
-			{%- if config.markdown.highlight_themes_css | length > 0 %}
-				<link type="text/css" rel="stylesheet" href="{{ get_url(path='syntax-theme-light.css') }}" media="(prefers-color-scheme: light)" />
-				<link type="text/css" rel="stylesheet" href="{{ get_url(path='syntax-theme-dark.css') }}" media="(prefers-color-scheme: dark)" />
-			{%- else %}
-				<link type="text/css" rel="stylesheet" href="{{ get_url(path='syntax-theme.css') }}" />
-			{%- endif %}
-		{%- endif %}
-	{%- endif %}
-
-	{%- set scripts = ["closable.js"] %}
-
-	{%- if config.extra.show_copy_button %}
-		{%- set scripts = scripts | concat(with=["copy-button.js"]) %}
-	{%- endif %}
-
-	{%- if config.extra.goatcounter %}
-		{%- set scripts = scripts | concat(with=["count.js"]) %}
-	{%- endif %}
-
-	{%- if page.extra.katex or section.extra.katex or config.extra.katex %}
-		{%- set scripts = scripts | concat(with=["katex.min.js", "auto-render.min.js", "katex-init.js"]) %}
+	{%- elif section.extra.styles %}
+		{%- for style in section.extra.styles %}
+			<link rel="stylesheet" href="{{ get_url(path=style) | safe }}" />
+		{%- endfor %}
 	{%- endif %}
 
 	{%- if config.build_search_index %}
-		{%- if config.search.index_format == "elasticlunr_json" -%}
-			{%- set scripts = scripts | concat(with=["elasticlunr.min.js", "search-elasticlunr.js"]) %}
-		{%- elif config.search.index_format == "fuse_json" -%}
-			{%- set scripts = scripts | concat(with=["fuse.js", "search-fuse.js"]) %}
-		{%- endif -%}
+		<script defer src="{{ get_url(path='fuse.js') | safe }}"></script>
+		<script defer src="{{ get_url(path='search.js') | safe }}"></script>
 	{%- endif %}
-
-	{%- if page.extra.comments.id %}
-		{%- set scripts = scripts | concat(with=["comments.js"]) %}
-	{%- endif %}
+	<script defer src="{{ get_url(path='code-copy.js') | safe }}"></script>
 
 	{%- if config.extra.scripts %}
-		{%- set scripts = scripts | concat(with=config.extra.scripts) %}
+		{%- for script in config.extra.scripts %}
+			<script defer src="{{ get_url(path=script) | safe }}"></script>
+		{%- endfor %}
 	{%- endif %}
 
 	{%- if page.extra.scripts %}
-		{%- set scripts = scripts | concat(with=page.extra.scripts) %}
+		{%- for script in page.extra.scripts %}
+			<script defer src="{{ get_url(path=script) | safe }}"></script>
+		{%- endfor %}
 	{%- elif section.extra.scripts %}
-		{%- set scripts = scripts | concat(with=section.extra.scripts) %}
-	{%- endif %}
-
-	{%- if scripts | length > 0 %}
-		{%- for script in scripts %}
-			<script type="text/javascript" defer {% if script == "count.js" %}data-goatcounter="https://{{ config.extra.goatcounter.user }}.{{ config.extra.goatcounter.host | default(value='goatcounter.com') }}/count"{% endif %} src="{{ get_url(path=script) | safe }}"></script>
+		{%- for script in section.extra.scripts %}
+			<script defer src="{{ get_url(path=script) | safe }}"></script>
 		{%- endfor %}
 	{%- endif %}
 
@@ -129,10 +82,8 @@
 
 	<meta property="og:site_name" content="{{ config.title }}" />
 	<meta property="og:title" content="{% include 'partials/title.html' %}" />
-	<meta property="og:url" content="{{ current_url | default(value='/') | safe }}" />
+	<meta property="og:url" content="{{ current_url | default(value=config.base_url ~ '/') | safe }}" />
 	<meta property="og:description" content="{% include 'partials/description.html' %}" />
-	{%- if config.extra.card is not defined or config.extra.card != false -%}
-		<meta property="og:image" content="{% include 'partials/card.html' %}" />
-	{%- endif -%}
-	<meta property="og:locale" content="{{ macros_translate::translate(key='date_locale', default='en_US', language_strings=language_strings) }}" />
+	<meta property="og:image" content="{% include 'partials/card.html' %}" />
+	<meta property="og:locale" content="en_US" />
 </head>

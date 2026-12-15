@@ -1,0 +1,131 @@
+@use "box";
+
+/* Inline code */
+#main-content :not(pre) > code {
+	font-family: var(--font-mono);
+	font-size: 0.86em;
+	background-color: var(--magus-bg-alt);
+	color: var(--magus-amber);
+	border: 1px solid rgb(70 64 70 / 0.75);
+	border-radius: var(--radius-sm);
+	padding: 0.1em 0.36em;
+}
+
+/* Code blocks — Magus Neovim/Ghostty pane aesthetic */
+.code-pane {
+	margin: 1.75rem 0;
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+	background-color: var(--magus-bg-deep);
+	box-shadow: var(--magus-shadow);
+}
+
+.code-pane-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.45rem 0.85rem;
+	background-color: var(--magus-bg-alt);
+	border-bottom: 1px solid var(--magus-border);
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+}
+
+.code-pane-meta {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+}
+
+.code-pane-dots {
+	display: inline-flex;
+	gap: 0.3rem;
+}
+
+.code-pane-dots span {
+	width: 0.45rem;
+	height: 0.45rem;
+	border-radius: 50%;
+	display: block;
+}
+
+.code-pane-dots span:nth-child(1) { background-color: var(--magus-crimson); }
+.code-pane-dots span:nth-child(2) { background-color: var(--magus-amber); }
+.code-pane-dots span:nth-child(3) { background-color: var(--magus-plum); }
+
+.code-pane-lang {
+	color: var(--magus-bronze);
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	font-weight: 600;
+}
+
+.code-copy-btn {
+	appearance: none;
+	@include box.base(var(--magus-bg-deep));
+	color: var(--magus-fg-lavender);
+	font-family: var(--font-mono);
+	font-size: 0.7rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	padding: 0.2rem 0.55rem;
+	cursor: pointer;
+}
+
+.code-copy-btn:hover {
+	@include box.hover;
+}
+
+.code-copy-btn.is-copied {
+	@include box.hover;
+	font-weight: 700;
+}
+
+#main-content pre {
+	margin: 1.75rem 0;
+	padding: 1.1rem 1.2rem;
+	background-color: var(--magus-bg-deep) !important;
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	box-shadow: var(--magus-shadow);
+	overflow-x: auto;
+	font-family: var(--font-mono);
+	font-size: 0.855rem;
+	line-height: 1.62;
+	tab-size: 4;
+}
+
+.code-pane pre {
+	margin: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+#main-content pre code {
+	font-family: var(--font-mono);
+	background: transparent;
+	border: none;
+	padding: 0;
+	color: var(--magus-fg-lavender);
+}
+
+/* Giallo required structural helpers */
+.giallo-l {
+	display: inline-block;
+	min-height: 1lh;
+	width: 100%;
+}
+
+.giallo-ln {
+	display: inline-block;
+	user-select: none;
+	margin-right: 0.85em;
+	padding-right: 0.65em;
+	min-width: 2.5ch;
+	text-align: right;
+	color: var(--magus-border-bright);
+	border-right: 1px solid rgb(70 64 70 / 0.45);
+}

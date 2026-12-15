@@ -33,7 +33,7 @@ journal:
 	echo "<replace with content>" >> "$$FILENAME"; \
 
 serve:
-	zola serve
+	zola serve --extra-watch-path syntaxes
 
 build:
 	zola build

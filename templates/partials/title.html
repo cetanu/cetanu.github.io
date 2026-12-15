@@ -1,0 +1,15 @@
+{%- if current_path and current_path == "/" -%}
+	{{- config.title -}}
+{%- elif title -%}
+	{{- title }} — {{ config.title -}}
+{%- elif section.title -%}
+	{{- section.title }} — {{ config.title -}}
+{%- elif page.title and page.title != "" -%}
+	{{- page.title }} — {{ config.title -}}
+{%- elif term.name -%}
+	{{- term.name }} — {{ config.title -}}
+{%- elif taxonomy.name -%}
+	{{- taxonomy.name | capitalize }} — {{ config.title -}}
+{%- else -%}
+	{{- config.title -}}
+{%- endif -%}

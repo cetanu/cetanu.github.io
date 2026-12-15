@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set pages = section.pages -%}
+{%- set number_of_posts = pages | length -%}
+
+<header class="page-header">
+	<h1>{{ section.title }}</h1>
+	<div class="index-bar">
+		<span class="index-count">{{ number_of_posts }} {% if number_of_posts == 1 %}entry{% else %}entries{% endif %}</span>
+		<span class="index-rule" aria-hidden="true"></span>
+		<div class="index-actions">
+			{%- if config.taxonomies | length > 0 %}
+				<a class="cmd-link" href="{{ get_url(path='tags') | safe }}">tags</a>
+			{%- endif %}
+			{%- if config.generate_feeds %}
+				<a class="cmd-link" href="{{ get_url(path='atom.xml') | safe }}">rss</a>
+			{%- endif %}
+		</div>
+	</div>
+</header>
+
+{%- if section.content %}
+	{{ section.content | safe }}
+{%- endif %}
+
+{% include "partials/articles.html" %}
+{% endblock content %}

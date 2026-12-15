@@ -1,0 +1,462 @@
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-ui);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+	color: var(--magus-parchment);
+	margin-top: 2.25rem;
+	margin-bottom: 0.85rem;
+	scroll-margin-top: 5rem;
+	position: relative;
+}
+
+h1 {
+	font-size: clamp(1.9rem, 4vw, 2.45rem);
+	color: var(--magus-orchid-bright);
+	margin-top: 0;
+}
+
+h2 {
+	font-size: clamp(1.38rem, 2.6vw, 1.65rem);
+	color: var(--magus-orchid);
+}
+
+h3 {
+	font-size: 1.2rem;
+	color: var(--magus-plum);
+}
+
+h4 {
+	font-size: 0.95rem;
+	font-family: var(--font-mono);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--magus-bronze);
+}
+
+.zola-anchor {
+	position: absolute;
+	left: -1.55rem;
+	padding: 0 0.2rem;
+	border-radius: var(--radius-sm);
+	color: var(--magus-border-bright);
+	font-family: var(--font-mono);
+	font-weight: 500;
+	text-decoration: none;
+	opacity: 0;
+	transition: opacity var(--ease), color var(--ease), background-color var(--ease);
+}
+
+h1:hover .zola-anchor,
+h2:hover .zola-anchor,
+h3:hover .zola-anchor,
+h4:hover .zola-anchor,
+.zola-anchor:focus-visible {
+	opacity: 1;
+	color: var(--magus-plum);
+}
+
+h1 .zola-anchor:hover,
+h2 .zola-anchor:hover,
+h3 .zola-anchor:hover,
+h4 .zola-anchor:hover,
+.zola-anchor:hover {
+	opacity: 1;
+	background-color: var(--magus-hover-bg);
+	color: var(--magus-hover-fg);
+}
+
+@media (max-width: 860px) {
+	.zola-anchor {
+		position: static;
+		margin-inline-end: 0.4rem;
+		opacity: 0.45;
+	}
+}
+
+/* Long-form reading typography */
+#main-content p,
+#main-content li,
+#main-content blockquote,
+#main-content dd {
+	font-family: var(--font-reading);
+	font-optical-sizing: auto;
+	font-size: 1.03rem;
+	line-height: 1.76;
+	color: var(--magus-fg);
+}
+
+#main-content p {
+	margin: 0 0 1.2rem;
+}
+
+#main-content strong {
+	color: var(--magus-orchid);
+	font-weight: 700;
+}
+
+#main-content em {
+	color: var(--magus-parchment);
+}
+
+#main-content mark {
+	background-color: var(--magus-bg-accent);
+	color: var(--magus-amber);
+	border-radius: var(--radius-sm);
+	padding: 0.05em 0.25em;
+}
+
+#main-content del {
+	color: var(--magus-comment);
+}
+
+/* Prose Links — solid color fill, no eyebrow/underline bar */
+:where(#main-content) :where(p, li, blockquote, td, th, figcaption, dd, .footnote-definition) :where(a:not(.cmd-btn):not(.tag):not(.linkspage-btn):not(.game-card)) {
+	color: var(--magus-plum);
+	text-decoration: none;
+	background-color: var(--magus-bg-accent);
+	padding: 0.05em 0.25em;
+	transition: background-color var(--ease), color var(--ease);
+}
+
+:where(#main-content) :where(p, li, blockquote, td, th, figcaption, dd, .footnote-definition) :where(a:not(.cmd-btn):not(.tag):not(.linkspage-btn):not(.game-card)):hover {
+	background-color: var(--magus-bg-alt);
+	color: var(--magus-amber);
+}
+
+/* Lists */
+#main-content ul,
+#main-content ol {
+	margin: 0 0 1.35rem;
+	padding-inline-start: 1.45rem;
+}
+
+#main-content li + li {
+	margin-top: 0.35rem;
+}
+
+#main-content ul li::marker {
+	color: var(--magus-plum);
+	content: "▸ ";
+}
+
+#main-content ol li::marker {
+	color: var(--magus-bronze);
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+}
+
+/* Ruled arcane horizontal divider inspired by Ghostty showcase */
+#main-content hr {
+	border: none;
+	height: 1.5rem;
+	margin: 2.5rem 0;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	clear: both;
+}
+
+#main-content hr::before {
+	content: "";
+	position: absolute;
+	inset: 50% 0 auto 0;
+	height: 1px;
+	background: linear-gradient(
+		90deg,
+		transparent 0%,
+		var(--magus-border) 18%,
+		var(--magus-border-bright) 50%,
+		var(--magus-border) 82%,
+		transparent 100%
+	);
+}
+
+#main-content hr::after {
+	content: "◆";
+	position: relative;
+	padding: 0 0.85rem;
+	background-color: var(--magus-bg);
+	color: var(--magus-plum);
+	font-size: 0.72rem;
+	line-height: 1;
+}
+
+/* Blockquotes */
+#main-content blockquote {
+	margin: 1.6rem 0;
+	padding: 1rem 1.25rem;
+	background-color: var(--magus-bg-alt);
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	box-shadow: var(--magus-shadow);
+	color: var(--magus-fg-lavender);
+	position: relative;
+}
+
+#main-content blockquote p:last-child {
+	margin-bottom: 0;
+}
+
+/* Callouts & GitHub Alerts */
+#main-content blockquote.callout,
+#main-content .markdown-alert {
+	margin: 1.65rem 0;
+	padding: 1rem 1.25rem;
+	background-color: var(--magus-bg-alt);
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	box-shadow: var(--magus-shadow);
+}
+
+.callout-title,
+.markdown-alert-title {
+	font-family: var(--font-mono) !important;
+	font-size: 0.78rem !important;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	margin: 0 0 0.55rem !important;
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	line-height: 1.2 !important;
+}
+
+.callout-note,
+.markdown-alert-note {
+	border-color: var(--magus-orchid) !important;
+}
+.callout-note .callout-title,
+.markdown-alert-note .markdown-alert-title {
+	color: var(--magus-orchid) !important;
+}
+
+.callout-tip,
+.markdown-alert-tip {
+	border-color: var(--magus-amber) !important;
+}
+.callout-tip .callout-title,
+.markdown-alert-tip .markdown-alert-title {
+	color: var(--magus-amber) !important;
+}
+
+.callout-important,
+.markdown-alert-important {
+	border-color: var(--magus-plum) !important;
+}
+.callout-important .callout-title,
+.markdown-alert-important .markdown-alert-title {
+	color: var(--magus-plum) !important;
+}
+
+.callout-warning,
+.markdown-alert-warning {
+	border-color: var(--magus-amber) !important;
+}
+.callout-warning .callout-title,
+.markdown-alert-warning .markdown-alert-title {
+	color: var(--magus-amber) !important;
+}
+
+.callout-caution,
+.markdown-alert-caution {
+	border-color: var(--magus-crimson) !important;
+}
+.callout-caution .callout-title,
+.markdown-alert-caution .markdown-alert-title {
+	color: var(--magus-crimson) !important;
+}
+
+/* Tables */
+#main-content table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	margin: 1.5rem 0;
+	font-family: var(--font-ui);
+	font-size: 0.92rem;
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+	box-shadow: var(--magus-shadow);
+	background-color: var(--magus-bg-deep);
+}
+
+#main-content th,
+#main-content td {
+	padding: 0.65rem 0.85rem;
+	text-align: left;
+	border-bottom: 1px solid rgb(70 64 70 / 0.65);
+}
+
+#main-content tbody tr:last-child td {
+	border-bottom: none;
+}
+
+#main-content thead th {
+	background-color: var(--magus-bg-alt);
+	color: var(--magus-plum);
+	font-family: var(--font-mono);
+	font-size: 0.78rem;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	border-bottom: 1px solid var(--magus-border);
+}
+
+#main-content tbody tr:hover {
+	background-color: var(--magus-bg-hl);
+}
+
+/* Images */
+#main-content img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 1.75rem auto;
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	box-shadow: var(--magus-shadow);
+	background-color: var(--magus-bg-deep);
+}
+
+#main-content img.transparent {
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	background: transparent;
+}
+
+#main-content img.pixels {
+	image-rendering: pixelated;
+}
+
+#main-content img.full {
+	width: 100%;
+}
+
+#main-content img.start {
+	float: inline-start;
+	margin: 0.35rem 1.75rem 1.25rem 0;
+	max-width: 44%;
+}
+
+#main-content img.end {
+	float: inline-end;
+	margin: 0.35rem 0 1.25rem 1.75rem;
+	width: min(215px, 42%);
+	border-color: var(--magus-plum);
+	box-shadow:
+		0 0 24px rgb(221 160 221 / 0.16),
+		var(--magus-shadow);
+}
+
+/* Don't decorate image links with prose underline/bg */
+#main-content a:has(> img) {
+	background: transparent !important;
+	border-bottom: none !important;
+	padding: 0 !important;
+	display: block;
+}
+
+@media (max-width: 560px) {
+	#main-content img.start,
+	#main-content img.end {
+		float: none;
+		margin: 1.25rem auto 1.5rem;
+		width: min(240px, 72%);
+		max-width: 100%;
+	}
+}
+
+/* Details / Accordion (FAQ & collapsible notes) */
+#main-content details {
+	margin: 0.85rem 0;
+	border: 1px solid var(--magus-border);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+	box-shadow: var(--magus-shadow);
+	background-color: var(--magus-bg-alt);
+	transition: border-color var(--ease);
+}
+
+#main-content details[open] {
+	border-color: var(--magus-plum);
+}
+
+#main-content details > summary {
+	list-style: none;
+	cursor: pointer;
+	padding: 0.9rem 1.15rem;
+	font-family: var(--font-ui);
+	font-weight: 600;
+	font-size: 0.98rem;
+	color: var(--magus-orchid);
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	user-select: none;
+	transition: background-color var(--ease), color var(--ease);
+}
+
+#main-content details > summary::-webkit-details-marker {
+	display: none;
+}
+
+#main-content details > summary::before {
+	content: "[+]";
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	color: var(--magus-plum);
+	flex-shrink: 0;
+}
+
+#main-content details[open] > summary {
+	border-bottom: 1px solid var(--magus-border);
+	color: var(--magus-amber);
+	background-color: var(--magus-bg-hl);
+}
+
+#main-content details[open] > summary::before {
+	content: "[-]";
+	color: var(--magus-amber);
+}
+
+#main-content details > summary:hover {
+	background-color: var(--magus-bg-hl);
+	color: var(--magus-amber);
+}
+
+#main-content details > :not(summary) {
+	margin-inline: 1.25rem;
+}
+
+#main-content details > :nth-child(2) {
+	margin-top: 1.1rem;
+}
+
+#main-content details > :last-child {
+	margin-bottom: 1.15rem;
+}
+
+/* Footnotes */
+.footnote-definition {
+	margin-top: 1rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid rgb(70 64 70 / 0.5);
+	font-size: 0.9rem;
+	color: var(--magus-fg-muted);
+}
+
+.footnote-definition-label {
+	font-family: var(--font-mono);
+	color: var(--magus-bronze);
+	margin-inline-end: 0.4rem;
+}

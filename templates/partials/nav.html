@@ -1,0 +1,52 @@
+<header id="site-nav">
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<nav aria-label="Primary">
+		<ul>
+			<li id="home">
+				<a href="{{ get_url(path='/') | safe }}"
+					{%- if current_path and current_path == "/" %} class="active"{% endif -%}>
+					<span class="brand-name">{{ config.title }}</span>
+					<span class="brand-cursor" aria-hidden="true"></span>
+				</a>
+			</li>
+			{%- for link in config.extra.nav.links %}
+				{%- if link.url is matching('^https?://') %}
+					<li>
+						<a href="{{ link.url | safe }}" rel="noopener noreferrer" target="_blank">{{ link.name }}</a>
+					</li>
+				{%- else %}
+					{%- set target_url = get_url(path=link.url) -%}
+					{%- set norm_current = current_url | default(value="") | trim_end_matches(pat="/") -%}
+					{%- set norm_target = target_url | trim_end_matches(pat="/") -%}
+					<li>
+						<a href="{{ target_url | safe }}"
+							{%- if norm_current == norm_target or (norm_target != config.base_url and norm_current is starting_with(norm_target ~ "/")) %} class="active"{% endif -%}>
+							{{- link.name -}}
+						</a>
+					</li>
+				{%- endif %}
+			{%- endfor %}
+			{%- if config.build_search_index %}
+				<li id="search">
+					<button id="search-toggle" type="button" title="Search (Press /)" aria-label="Search" aria-expanded="false" aria-controls="search-container">
+						<span class="search-key" aria-hidden="true">/</span>
+					</button>
+				</li>
+			{%- endif %}
+		</ul>
+	</nav>
+
+	{%- if config.build_search_index %}
+		<div id="search-container" hidden>
+			<div class="search-input-wrap">
+				<span class="search-prompt" aria-hidden="true">:/</span>
+				<label for="search-bar" class="visually-hidden">Search</label>
+				<input id="search-bar" type="search" placeholder="Search articles and pages…" autocomplete="off" spellcheck="false" />
+				<span class="search-hint" aria-hidden="true">ESC</span>
+			</div>
+			<div id="search-results-container" hidden>
+				<div id="search-results" role="listbox" aria-label="Search results"></div>
+			</div>
+		</div>
+	{%- endif %}
+</header>
