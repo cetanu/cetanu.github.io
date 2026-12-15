@@ -1,8 +1,8 @@
 +++
-title = "When GitOps doesn't work"
+title = "Where GitOps doesn't work"
 description = "GitOps is how teams fake self-service."
 date = 2026-12-14
-slug = "when_gitops_doesnt_work"
+slug = "where_gitops_doesnt_work"
 aliases = [""]
 template = "article.html"
 render = true
@@ -85,7 +85,7 @@ everyone else. Let machines validate their config. Let customers
 progressively deploy and instantly rollback. Think about the abstraction
 that your public API needs to provide.
 
-### When is GitOps a good thing?
+### Where is GitOps a good thing?
 
 Probably when the people who are changing the configuration are the same
 members who have access to review and approve the pull-requests.
